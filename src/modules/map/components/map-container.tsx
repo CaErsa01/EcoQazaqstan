@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
+import dynamic from "next/dynamic";
 import { GoogleMap, Polyline, Marker } from "@react-google-maps/api";
 import { useGoogleMap } from "../google/google-map-provider";
 import { useGoogleRouteDirections } from "../hooks/use-google-directions";
@@ -9,6 +10,11 @@ import { useMapModuleStore } from "../store/use-map-module-store";
 import { MarkerLayer } from "./marker-layer";
 import { TURKESTAN_CENTER, TURKESTAN_BOUNDS } from "../constants";
 import { buildUserIcon } from "../google/marker-icons";
+
+const LeafletMapFallback = dynamic(
+  () => import("./leaflet-map-inner").then((module) => module.LeafletMapInner),
+  { ssr: false }
+);
 
 const MAP_STYLE = { width: "100%", height: "100%" };
 
@@ -78,6 +84,29 @@ export function MapContainer({ className, onMarkerClick }: Props) {
     polylinePath.forEach((p) => bounds.extend(p));
     map.fitBounds(bounds, 48);
   }, [map, polylinePath]);
+
+  if (loadError) {
+    return (
+      <div className={className ?? "h-full w-full"}>
+        <LeafletMapFallback
+          center={TURKESTAN_CENTER}
+          zoom={zoom}
+          markers={markers}
+          routePolyline={polylinePath}
+          userLocation={
+            userLocation
+              ? { lat: userLocation.lat, lng: userLocation.lng }
+              : null
+          }
+          selectedMarkerId={selectedPlaceId}
+          onMarkerClick={onMarkerClick}
+          onMapReady={() => setProviderStatus("ready")}
+          onMapError={(message) => setProviderStatus("error", message)}
+          className="h-full w-full"
+        />
+      </div>
+    );
+  }
 
   if (!isConfigured) {
     return (
