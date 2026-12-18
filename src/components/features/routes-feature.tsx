@@ -50,7 +50,7 @@ export function RoutesFeature() {
             >
               <div className="flex items-center justify-between">
                 <h4 className="font-semibold">{route.title[lang]}</h4>
-                <Badge variant={route.type === "sacred" ? "default" : "sand"}>
+                <Badge variant="sand">
                   {route.duration[lang]}
                 </Badge>
               </div>
