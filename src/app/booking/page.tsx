@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { PageHeader } from "@/components/shared/page-header";
-import { BookingPartnersPanel } from "@/components/booking/booking-partners-panel";
+import { LocalStaysPanel } from "@/components/booking/local-stays-panel";
 import { useTranslation } from "@/hooks/use-translation";
 
 export default function BookingPage() {
@@ -11,7 +11,7 @@ export default function BookingPage() {
   return (
     <div>
       <PageHeader title={t("booking.title")} backHref="/" />
-      <BookingPartnersPanel />
+      <LocalStaysPanel />
       <Link href="/" className="btn-secondary mt-6 inline-flex">
         ← {t("nav.home")}
       </Link>

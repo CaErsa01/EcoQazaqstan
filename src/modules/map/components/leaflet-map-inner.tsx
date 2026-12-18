@@ -7,7 +7,6 @@ import {
   Marker,
   Popup,
   Polyline,
-  Circle,
   useMap,
 } from "react-leaflet";
 import L from "leaflet";
@@ -92,19 +91,6 @@ export function LeafletMapInner({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <MapController center={center} zoom={zoom} routePolyline={routePolyline} />
-
-        {/* Tourism area hint */}
-        <Circle
-          center={[center.lat, center.lng]}
-          radius={25000}
-          pathOptions={{
-            color: "#0D7377",
-            fillColor: "#0D7377",
-            fillOpacity: 0.04,
-            weight: 1,
-            dashArray: "6 8",
-          }}
-        />
 
         {userLocation && (
           <Marker

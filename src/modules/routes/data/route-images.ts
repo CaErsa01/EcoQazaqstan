@@ -1,37 +1,17 @@
-/** Real Turkestan tourism photos (Wikimedia Commons, CC-licensed) */
+const img = (id: string) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
 
-function wikiThumb(filename: string, width = 1280): string {
-  const encoded = encodeURIComponent(filename).replace(/%20/g, "_");
-  // MD5 prefix paths verified against commons.wikimedia.org (2026)
-  const paths: Record<string, string> = {
-    "Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg": "6/6c",
-    "Khoja_Ahmed_Yasawi_Mausoleum,_Turkistan,_Kazakhstan.jpg": "a/a1",
-    "Mausoleum_of_Khoja_Ahmed_Yasawi_in_Turkistan_10.jpg": "b/bb",
-    "Otrar_aerial_view_from_May_2016.jpg": "5/57",
-    "Turkestan Karavan Saray.jpg": "f/f2",
-    "Arystan_Bab_mausoleum_center_02.jpg": "f/f4",
-    "Turkistan_Mausoleum_of_Khoja_Ahmed_Yasavi.jpg": "a/ab",
-    "Mausoleum_of_Khoja_Ahmed_Yasawi,_Turkestan_2007.jpg": "4/4b",
-    "Kul_Tigin_-_The_History_of_Kazakhstan.jpg": "2/26",
-  };
-  const prefix = paths[filename];
-  if (!prefix) {
-    throw new Error(`Missing Wikimedia path for ${filename}`);
-  }
-  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${prefix}/${encoded}/${width}px-${encoded}`;
-}
+export const ROUTE_IMAGE_FALLBACK = img("photo-1469474968028-56623f02e42e");
 
 export const ROUTE_COVER_IMAGES: Record<string, string> = {
-  "route-1day-sacred": wikiThumb(
-    "Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg"
-  ),
-  "route-2day-full": wikiThumb("Khoja_Ahmed_Yasawi_Mausoleum,_Turkistan,_Kazakhstan.jpg"),
-  "route-historical": wikiThumb("Otrar_aerial_view_from_May_2016.jpg"),
-  "route-family": wikiThumb("Turkestan Karavan Saray.jpg"),
-  "route-religious": wikiThumb("Arystan_Bab_mausoleum_center_02.jpg"),
-  "route-night": wikiThumb("Turkistan_Mausoleum_of_Khoja_Ahmed_Yasavi.jpg"),
-  "route-budget": wikiThumb("Kul_Tigin_-_The_History_of_Kazakhstan.jpg"),
-  "route-premium": wikiThumb("Mausoleum_of_Khoja_Ahmed_Yasawi_in_Turkistan_10.jpg"),
+  "route-kolsai": img("photo-1464822759023-fed622ff2c3b"),
+  "route-charyn": img("photo-1509316785289-025f5b846b35"),
+  "route-ile-bike": img("photo-1483728642387-6c3bdd6c93e5"),
+  "route-burabay-family": img("photo-1441974231531-c6227db76b6e"),
+  "route-birds": img("photo-1444464666168-49d633b86797"),
+  "route-winter": img("photo-1483664852095-d6cc6870702d"),
+  "route-east": img("photo-1501785888041-af3ef285b470"),
+  "route-mangystau": img("photo-1473580044384-7ba9967e16a0"),
+  "route-aksu": img("photo-1432405972618-c60b0225b8f9"),
+  "route-premium": img("photo-1439066615861-d1af74d74000"),
 };
-
-export const ROUTE_IMAGE_FALLBACK = ROUTE_COVER_IMAGES["route-1day-sacred"];

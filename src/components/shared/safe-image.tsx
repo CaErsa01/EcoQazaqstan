@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const FALLBACK = "/images/fallback.svg";
@@ -23,6 +23,10 @@ export function SafeImage({
   priority,
 }: SafeImageProps) {
   const [current, setCurrent] = useState(src);
+
+  useEffect(() => {
+    setCurrent(src);
+  }, [src]);
 
   if (fill) {
     return (

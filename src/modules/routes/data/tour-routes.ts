@@ -1,7 +1,7 @@
 import type { LocalizedString } from "@/domain/types";
 import { TOURIST_ROUTES } from "@/domain/data/places";
 import type { Route, RoutePreset, RouteReview } from "../types";
-import { ROUTE_COVER_IMAGES } from "./route-images";
+import { ROUTE_COVER_IMAGES, ROUTE_IMAGE_FALLBACK } from "./route-images";
 import { buildRealisticPricing } from "./route-pricing-data";
 
 const L = (kk: string, ru: string, en: string): LocalizedString => ({ kk, ru, en });
@@ -138,73 +138,66 @@ const META: Record<string, Meta> = {
   },
 };
 
+const PREMIUM_STOPS: Route["stops"] = [
+  { placeId: "airport-ala", order: 1, durationMin: 40, transportMode: "car" },
+  { placeId: "kolsai", order: 2, durationMin: 180, transportMode: "car" },
+  { placeId: "kaindy", order: 3, durationMin: 120, transportMode: "car" },
+  { placeId: "stay-kolsai", order: 4, durationMin: 600, transportMode: "car" },
+];
+
 const PREMIUM_ROUTE: Route = {
   id: "route-premium",
   preset: "premium",
   category: "premium",
-  title: L("Premium VIP Түркіstan", "Premium VIP Туркестан", "Premium VIP Turkestan"),
-  subtitle: L("VIP гид + қонақ үй + трансфер", "VIP гид + отель + трансфер", "VIP guide + hotel + transfer"),
+  title: L("Көлсай — жеке гид", "Кольсай — частный гид", "Kolsai with a private guide"),
+  subtitle: L("Гид, трансфер, қонақ үй", "Гид, трансфер, гостевой дом", "Guide, transfer, guesthouse"),
   description: L(
-    "Жеке гид, люкс қонақ үй, трансфер, тамақ және барлық негізгі нысандар.",
-    "Частный гид, люкс-отель, трансфер, питание и все ключевые объекты.",
-    "Private guide, luxury hotel, transfers, meals and all key sites."
+    "Алматы облысындағы шағын топ: Көлсай, Қайыңды, Сатыдағы қонақ үй.",
+    "Малая группа в Алматинской области: Кольсай, Каинды, дом в Саты.",
+    "A small group in Almaty Region: Kolsai, Kaindy, and a stay in Saty."
   ),
-  shortSummary: L("Толық premium тәжірибе", "Полный premium-опыт", "Full premium experience"),
-  coverImage: ROUTE_COVER_IMAGES["route-premium"],
+  shortSummary: L("Жеке экотур", "Частный экотур", "Private eco-tour"),
+  coverImage: ROUTE_COVER_IMAGES["route-premium"] ?? ROUTE_IMAGE_FALLBACK,
   durationHours: 24,
-  totalDistanceKm: 45,
-  difficulty: "easy",
-  tags: ["premium", "vip", "popular"],
-  stops: [
-    { placeId: "turkestan-airport", order: 1, durationMin: 60, transportMode: "car", recommendedTime: L("09:00", "09:00", "09:00") },
-    { placeId: "yasawi", order: 2, durationMin: 150, transportMode: "walk" },
-    { placeId: "hazret", order: 3, durationMin: 90, transportMode: "walk" },
-    { placeId: "arystan", order: 4, durationMin: 180, transportMode: "car" },
-    { placeId: "hotel-yassawi", order: 5, durationMin: 480, transportMode: "walk" },
-    { placeId: "karavan", order: 6, durationMin: 120, transportMode: "walk" },
-  ],
+  totalDistanceKm: 180,
+  difficulty: "moderate",
+  tags: ["premium", "hike", "almaty"],
+  stops: PREMIUM_STOPS,
   pricing: buildRealisticPricing({
     id: "route-premium",
     durationHours: 24,
     bookingType: "premium",
-    stops: [
-      { placeId: "turkestan-airport", order: 1, durationMin: 60, transportMode: "car" },
-      { placeId: "yasawi", order: 2, durationMin: 150, transportMode: "walk" },
-      { placeId: "hazret", order: 3, durationMin: 90, transportMode: "walk" },
-      { placeId: "arystan", order: 4, durationMin: 180, transportMode: "car" },
-      { placeId: "hotel-yassawi", order: 5, durationMin: 480, transportMode: "walk" },
-      { placeId: "karavan", order: 6, durationMin: 120, transportMode: "walk" },
-    ],
+    stops: PREMIUM_STOPS,
     preset: "premium",
   }),
   included: [
-    L("VIP гид (24 сағ)", "VIP гид (24 ч)", "VIP guide (24h)"),
-    L("Трансфер (әуежай–қала)", "Трансфер (аэропорт–город)", "Airport–city transfers"),
-    L("Yassawi Hotel 4*", "Yassawi Hotel 4*", "Yassawi Hotel 4*"),
-    L("3 мраза / тамақ", "3 приёма пищи", "3 meals"),
+    L("Жеке гид", "Частный гид", "Private guide"),
+    L("Алматыдан трансфер", "Трансфер из Алматы", "Transfer from Almaty"),
+    L("Саты қонақ үйі", "Дом в Саты", "Saty guesthouse"),
+    L("Экоереже нұсқаулығы", "Инструктаж", "Eco-rules briefing"),
   ],
   excluded: [L("Әуе билеті", "Авиабилеты", "Flights")],
-  recommendedTimeOfDay: L("09:00–20:00", "09:00–20:00", "09:00–20:00"),
+  recommendedTimeOfDay: L("07:00–19:00", "07:00–19:00", "07:00–19:00"),
   transportType: "mixed",
-  bestSeason: L("Наурыз–қыркүйек", "Март–сентябрь", "March–September"),
+  bestSeason: L("Мамыр–қыркүйек", "Май–сентябрь", "May–September"),
   accessibilityNotes: L(
-    "VIP көлік, wheelchair сұрау бойынша",
-    "VIP транспорт, кресло-коляска по запросу",
-    "VIP transport, wheelchair on request"
+    "Тау соқпағы. Көлікпен жету жеңіл, жаяу бөлігі орташа.",
+    "Горная тропа. Подъезд на машине, пешая часть средней сложности.",
+    "Mountain trail. The drive is easy; the walk is moderate."
   ),
   bookingType: "premium",
-  rating: 5,
+  rating: 4.9,
   reviewCount: 89,
-  popularity: 88,
+  popularity: 90,
   bookingsCount: 156,
-  relatedRouteIds: ["route-2day-full", "route-religious"],
+  relatedRouteIds: ["route-kolsai"],
   reviews: [
     {
       id: "pr1",
       author: "Aigerim K.",
       rating: 5,
-      text: L("Керемет VIP қызмет!", "Отличный VIP-сервис!", "Excellent VIP service!"),
-      createdAt: "2026-04-12",
+      text: L("Топ шағын, соқпақ таза болды.", "Группа маленькая, тропа была чистой.", "Small group, and the trail was clean."),
+      createdAt: "2026-06-12",
     },
   ],
   availability: genAvailability(21),
@@ -256,7 +249,7 @@ function buildFromTourist(): Route[] {
       subtitle: meta?.subtitle ?? tr.description,
       description: tr.description,
       shortSummary: meta?.shortSummary ?? tr.description,
-      coverImage: ROUTE_COVER_IMAGES[tr.id] ?? ROUTE_COVER_IMAGES["route-1day-sacred"],
+      coverImage: ROUTE_COVER_IMAGES[tr.id] ?? ROUTE_IMAGE_FALLBACK,
       durationHours: tr.durationHours,
       totalDistanceKm: tr.totalWalkKm,
       difficulty: tr.difficulty,

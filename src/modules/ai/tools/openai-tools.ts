@@ -13,7 +13,7 @@ export const AI_OPENAI_TOOLS: OpenAiTool[] = [
     function: {
       name: "search_places",
       description:
-        "Search attractions, restaurants, hotels, and other places in the Turkestan app database.",
+        "Search parks, trails, stays, and other places in the Kazakhstan ecotourism database.",
       parameters: {
         type: "object",
         properties: {

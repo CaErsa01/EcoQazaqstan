@@ -59,9 +59,9 @@ export function MapFeature() {
         </DialogHeader>
         <div className="relative aspect-video overflow-hidden rounded-xl bg-navy">
           <iframe
-            title="Turkestan Map"
+            title="Kazakhstan map"
             className="h-full w-full opacity-90"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=68.24%2C43.28%2C68.32%2C43.33&layer=mapnik&marker=43.297%2C68.272"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=46.4%2C40.5%2C87.5%2C55.5&layer=mapnik"
           />
           {MAP_PINS.map((pin, i) => (
             <button

@@ -121,7 +121,7 @@ export function PlaceSearch() {
           if (search.trim() && suggestions.length > 0) setOpen(true);
         }}
         onBlur={() => setTimeout(() => setOpen(false), 200)}
-        placeholder="Search attractions, hotels, restaurants…"
+        placeholder="Парк, көл, қонақ үй…"
         className="w-full rounded-xl border border-charcoal/10 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm focus:border-heritage focus:outline-none focus:ring-2 focus:ring-heritage/20"
         aria-label="Search places"
         aria-autocomplete="list"
@@ -136,6 +136,7 @@ export function PlaceSearch() {
               <button
                 type="button"
                 role="option"
+                aria-selected="false"
                 className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-heritage/10"
                 onMouseDown={() => selectSuggestion(s)}
               >

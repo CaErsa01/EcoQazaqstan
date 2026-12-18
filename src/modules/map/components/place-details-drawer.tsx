@@ -13,7 +13,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { SafeImage } from "@/components/shared/safe-image";
-import { placeImageUrl } from "@/lib/images";
 import { useTranslation } from "@/hooks/use-translation";
 import { useMapModuleStore } from "../store/use-map-module-store";
 import { useAppStore } from "@/stores/use-app-store";
@@ -65,7 +64,13 @@ export function PlaceDetailsDrawer({ place, onClose }: Props) {
       aria-label="Place details"
     >
       <div className="relative h-36 w-full shrink-0 md:h-40">
-        <SafeImage src={placeImageUrl(place.id)} alt="" fill className="object-cover" />
+        <SafeImage
+          key={place.id}
+          src={place.images[0]}
+          alt={loc(place.name)}
+          fill
+          className="object-cover"
+        />
         <button
           type="button"
           onClick={onClose}

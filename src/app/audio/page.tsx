@@ -1,5 +1,5 @@
-import { AudioPageContent } from "./audio-content";
+import { redirect } from "next/navigation";
 
 export default function AudioPage() {
-  return <AudioPageContent />;
+  redirect("/");
 }

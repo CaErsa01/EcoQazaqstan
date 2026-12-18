@@ -1,13 +1,5 @@
-"use client";
-
-import { Suspense } from "react";
-import { ReviewsPageContent } from "./reviews-content";
-import { LoadingState } from "@/components/shared/loading-state";
+import { redirect } from "next/navigation";
 
 export default function ReviewsPage() {
-  return (
-    <Suspense fallback={<LoadingState label="Loading..." />}>
-      <ReviewsPageContent />
-    </Suspense>
-  );
+  redirect("/");
 }

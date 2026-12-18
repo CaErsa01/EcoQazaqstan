@@ -36,8 +36,8 @@ export function useGeolocation() {
           timestamp: Date.now(),
         });
         setLoading(false);
-        setError("Using default Turkestan center");
-        showToast("Using Turkestan center");
+        setError("Using the Kazakhstan map center");
+        showToast("Using the Kazakhstan map center");
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );

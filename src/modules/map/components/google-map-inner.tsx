@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo } from "react";
-import { GoogleMap, useJsApiLoader, Marker, Polyline, Circle } from "@react-google-maps/api";
+import { GoogleMap, useJsApiLoader, Marker, Polyline } from "@react-google-maps/api";
 import type { MapViewProps } from "../providers/types";
 import { getGoogleMapsApiKey } from "../providers/config";
 import { TURKESTAN_BOUNDS, MARKER_COLORS } from "../constants";
@@ -75,16 +75,6 @@ export function GoogleMapInner({
           streetViewControl: false,
         }}
       >
-        <Circle
-          center={center}
-          radius={25000}
-          options={{
-            strokeColor: "#0D7377",
-            strokeOpacity: 0.4,
-            fillColor: "#0D7377",
-            fillOpacity: 0.06,
-          }}
-        />
         {userLocation && (
           <Marker
             position={userLocation}

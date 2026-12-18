@@ -15,26 +15,31 @@ import { AUDIO_TRACKS, MAP_PINS } from "@/data/tourism";
 import type { Lang } from "@/lib/i18n";
 
 const GUIDE_TEXT: Record<string, Record<Lang, string>> = {
-  yasawi: {
-    kk: "Хожа Ахмет Яссауи кесенесі — XIV ғасырдағы сәулет шедеврі. ЮНЕСКО әлемдік мұрасы.",
-    ru: "Мавзолей Ходжи Ахмеда Ясави — шедевр архитектуры XIV века. Объект ЮНЕСКО.",
-    en: "The Khoja Ahmed Yasawi Mausoleum is a 14th-century architectural masterpiece. UNESCO World Heritage.",
+  kolsai: {
+    kk: "Көлсай — Алматы облысындағы тау көлдері. Белгіленген соқпақта қалыңыз.",
+    ru: "Кольсай — горные озёра в Алматинской области. Оставайтесь на тропе.",
+    en: "Kolsai is a set of alpine lakes in Almaty Region. Stay on the marked trail.",
   },
-  hazret: {
-    kk: "Әзірет Сұлтан мешіті — Қазақстанның ең ірі мешіті.",
-    ru: "Мечеть Әзірет Сұлтан — крупнейшая мечеть Казахстана.",
-    en: "Hazret Sultan Mosque is the largest mosque in Kazakhstan.",
+  burabay: {
+    kk: "Бурабай — Ақмоладағы орман мен көл. Қоқысты арнайы орынға салыңыз.",
+    ru: "Бурабай — лес и озёра в Акмолинской области. Складывайте мусор в отведённые места.",
+    en: "Burabay is forest and lakes in Akmola. Use the waste points.",
   },
-  arystan: {
-    kk: "Арыстан Баб — Яссауи шәкіртінің қасиетті орны.",
-    ru: "Арыстан Баб — священное место ученика Ясави.",
-    en: "Arystan Bab is the sacred site of Yasawi's disciple.",
+  bozjyra: {
+    kk: "Бозжыра — Маңғыстаудағы бор шатқал. Тек белгіленген жолмен жүріңіз.",
+    ru: "Бозжыра — меловой каньон в Мангистау. Двигайтесь только по отмеченной дороге.",
+    en: "Bozjyra is a chalk canyon in Mangystau. Use only the marked track.",
+  },
+  aksu: {
+    kk: "Ақсу-Жабағылы — Түркістан облысындағы қорық. Өсімдік жұлуға болмайды.",
+    ru: "Аксу-Жабаглы — заповедник в Туркестанской области. Не срывайте растения.",
+    en: "Aksu-Zhabagly is a reserve in Turkestan Region. Do not pick plants.",
   },
 };
 
 export function AudioFeature() {
   const { lang, t } = useApp();
-  const [track, setTrack] = useState("yasawi");
+  const [track, setTrack] = useState("kolsai");
   const [playing, setPlaying] = useState(false);
   const [audioLang, setAudioLang] = useState<Lang>(lang);
   const utterRef = useRef<SpeechSynthesisUtterance | null>(null);

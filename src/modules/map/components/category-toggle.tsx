@@ -43,7 +43,7 @@ export function CategoryToggle() {
           historicalOnly ? "bg-gold text-charcoal" : "bg-white ring-1 ring-charcoal/10"
         )}
       >
-        UNESCO / historical
+        Табиғат / nature
       </button>
     </div>
   );

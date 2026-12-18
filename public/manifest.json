@@ -1,7 +1,7 @@
 {
-  "name": "Turkistan Travel App",
-  "short_name": "Turkistan",
-  "description": "Smart tourism platform for Turkestan, Kazakhstan",
+  "name": "EcoQazaqstan",
+  "short_name": "EcoQazaqstan",
+  "description": "Ecotourism across Kazakhstan",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F5F0E8",

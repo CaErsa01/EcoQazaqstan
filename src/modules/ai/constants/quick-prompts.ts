@@ -20,9 +20,9 @@ export const AI_QUICK_PROMPTS: QuickPrompt[] = [
   },
   {
     key: "highlights",
-    kk: "Түркістандағы ең маңызды орындар",
-    ru: "Главные места Туркестана",
-    en: "Top sights in Turkestan",
+    kk: "Қазақстандағы экоөңірлер",
+    ru: "Экорегионы Казахстана",
+    en: "Ecoregions of Kazakhstan",
   },
   {
     key: "hotel",

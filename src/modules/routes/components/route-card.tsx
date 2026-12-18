@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Clock, Footprints, MapPin, Star, Users } from "lucide-react";
+import { CalendarRange, Clock, Footprints, MapPin, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SafeImage } from "@/components/shared/safe-image";
 import { useTranslation } from "@/hooks/use-translation";
@@ -78,7 +78,7 @@ export function RouteCard({
             <MapPin className="h-3 w-3" /> {route.stops.length} {t("routes.card.stops")}
           </span>
           <span className="flex items-center gap-1">
-            <Users className="h-3 w-3" /> {route.bookingsCount}
+            <CalendarRange className="h-3 w-3" /> {loc(route.bestSeason)}
           </span>
         </div>
         <div className="mt-3 flex items-center justify-between">

@@ -1,19 +1,20 @@
 import type { PlaceCategory } from "@/domain/types";
 import type { LatLng, MapLayerId } from "./types";
 
-export const TURKESTAN_CENTER: LatLng = { lat: 43.2974, lng: 68.2719 };
+/** Geographic center of Kazakhstan — the map covers the whole country. */
+export const TURKESTAN_CENTER: LatLng = { lat: 48.2, lng: 66.9 };
 
-export const TURKESTAN_DEFAULT_ZOOM = 13;
+export const TURKESTAN_DEFAULT_ZOOM = 5;
 
-/** Tourism coverage area around Turkestan */
+/** Country bounds so every ecoregion stays on the map. */
 export const TURKESTAN_BOUNDS = {
-  north: 43.42,
-  south: 43.18,
-  east: 68.58,
-  west: 68.12,
+  north: 55.5,
+  south: 40.5,
+  east: 87.5,
+  west: 46.4,
 };
 
-export const TOURISM_RADIUS_KM = 30;
+export const TOURISM_RADIUS_KM = 2200;
 
 export const CATEGORY_TO_LAYER: Record<PlaceCategory, MapLayerId> = {
   sacred: "historical",
@@ -28,7 +29,7 @@ export const CATEGORY_TO_LAYER: Record<PlaceCategory, MapLayerId> = {
 };
 
 export const LAYER_LABELS: Record<MapLayerId, { kk: string; ru: string; en: string }> = {
-  historical: { kk: "Тарихи", ru: "Исторические", en: "Historical" },
+  historical: { kk: "Табиғат", ru: "Природа", en: "Nature" },
   food: { kk: "Тамақ", ru: "Еда", en: "Food" },
   stay: { kk: "Қонақ үй", ru: "Проживание", en: "Stay" },
   transport: { kk: "Көлік", ru: "Транспорт", en: "Transport" },

@@ -44,7 +44,24 @@ export function MarkerLayer({
     });
 
     markerRefs.current = gMarkers;
-    clustererRef.current = new MarkerClusterer({ map, markers: gMarkers });
+    clustererRef.current = new MarkerClusterer({
+      map,
+      markers: gMarkers,
+      onClusterClick: (_event, cluster) => {
+        const clusterMarkers = cluster.markers;
+
+        if (clusterMarkers.length === 1) {
+          const markerIndex = gMarkers.findIndex((marker) => marker === clusterMarkers[0]);
+          if (markerIndex >= 0) onMarkerClick(markers[markerIndex].id);
+          return;
+        }
+
+        const bounds = cluster.bounds;
+        if (bounds) {
+          map.fitBounds(bounds, 80);
+        }
+      },
+    });
 
     return () => {
       clustererRef.current?.clearMarkers();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { GoogleMap, Polyline, Marker } from "@react-google-maps/api";
 import { useGoogleMap } from "../google/google-map-provider";
 import { useGoogleRouteDirections } from "../hooks/use-google-directions";
@@ -34,6 +34,7 @@ export function MapContainer({ className, onMarkerClick }: Props) {
   const plannedRoute = useMapModuleStore((s) => s.plannedRoute);
   const zoom = useMapModuleStore((s) => s.zoom);
   const setProviderStatus = useMapModuleStore((s) => s.setProviderStatus);
+  const lastSelectedPlaceId = useRef<string | null>(null);
 
   const polylinePath = useMemo(
     () => plannedRoute?.polyline.map((p) => ({ lat: p.lat, lng: p.lng })) ?? [],
@@ -44,8 +45,13 @@ export function MapContainer({ className, onMarkerClick }: Props) {
     (instance: google.maps.Map) => {
       setMap(instance);
       setProviderStatus("ready");
+      window.requestAnimationFrame(() => {
+        google.maps.event.trigger(instance, "resize");
+        instance.setCenter(TURKESTAN_CENTER);
+        instance.setZoom(zoom);
+      });
     },
-    [setMap, setProviderStatus]
+    [setMap, setProviderStatus, zoom]
   );
 
   const onUnmount = useCallback(() => {
@@ -55,6 +61,16 @@ export function MapContainer({ className, onMarkerClick }: Props) {
   useEffect(() => {
     if (loadError) setProviderStatus("error", loadError.message);
   }, [loadError, setProviderStatus]);
+
+  useEffect(() => {
+    if (!map || !selectedPlaceId || typeof google === "undefined") return;
+    if (lastSelectedPlaceId.current === selectedPlaceId) return;
+    lastSelectedPlaceId.current = selectedPlaceId;
+    const place = markers.find((marker) => marker.id === selectedPlaceId);
+    if (!place) return;
+    map.panTo(place.position);
+    map.setZoom(10);
+  }, [map, markers, selectedPlaceId]);
 
   useEffect(() => {
     if (!map || polylinePath.length < 2 || typeof google === "undefined") return;
@@ -89,7 +105,10 @@ export function MapContainer({ className, onMarkerClick }: Props) {
   }
 
   return (
-    <div className={className ?? "h-full w-full"}>
+    <div
+      className={className ?? "h-full w-full"}
+      style={{ height: "100%", minHeight: 280 }}
+    >
       <GoogleMap
         mapContainerStyle={MAP_STYLE}
         center={TURKESTAN_CENTER}

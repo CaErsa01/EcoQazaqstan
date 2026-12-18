@@ -38,9 +38,7 @@ function MapModuleInner({ variant = "page", className }: MapModuleProps) {
 
   const mapHeight = isFullscreen
     ? "fixed inset-0 z-50 h-[100dvh]"
-    : variant === "embedded"
-      ? "h-[min(70vh,520px)]"
-      : "h-[min(65vh,600px)]";
+    : "overflow-hidden";
 
   return (
     <div
@@ -54,7 +52,7 @@ function MapModuleInner({ variant = "page", className }: MapModuleProps) {
         <PlaceSearch />
         <SavedPlacesManager />
         <span className="hidden text-xs text-charcoal/50 lg:inline lg:pt-2">
-          Google Maps · {summaries.length} places in Turkestan area
+          Google Maps · {summaries.length} places across Kazakhstan
         </span>
       </div>
 
@@ -71,9 +69,10 @@ function MapModuleInner({ variant = "page", className }: MapModuleProps) {
 
         <div
           className={cn(
-            "relative order-1 flex-1 overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal/5 shadow-panel xl:order-2",
+            "relative order-1 flex-none overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal/5 shadow-panel xl:order-2",
             mapHeight
           )}
+          style={isFullscreen ? undefined : { height: variant === "embedded" ? 520 : 600, maxHeight: "65vh" }}
         >
           {isLoading && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80">

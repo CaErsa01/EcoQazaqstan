@@ -14,7 +14,7 @@ export function MapSearchBar() {
         type="search"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search places in Turkestan area…"
+        placeholder="Қазақстан бойынша іздеу…"
         className="w-full rounded-xl border border-charcoal/10 bg-white py-2.5 pl-10 pr-9 text-sm shadow-sm focus:border-heritage focus:outline-none focus:ring-2 focus:ring-heritage/20"
         aria-label="Search places"
       />

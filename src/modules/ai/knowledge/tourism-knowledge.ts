@@ -7,6 +7,7 @@ import {
   getPlaceById,
   getLocalized,
 } from "@/domain/data/places";
+import { ECO_RULES } from "@/domain/data/rules";
 import { TOUR_ROUTES } from "@/modules/routes/data/tour-routes";
 import type { Locale, PlaceCategory } from "@/domain/types";
 import type { AiPlaceRef, AiRoutePlan, AiRouteStop } from "../types";
@@ -176,13 +177,26 @@ export function searchBookings(params: {
 
 export function getOfficialInfo(topic: string, locale: Locale) {
   const q = topic.toLowerCase();
-  const matches = OFFICIAL_INFO.filter(
+  const ruleInfo = ECO_RULES.map((rule) => ({
+    id: rule.id,
+    category: "rules" as const,
+    title: rule.title,
+    body: rule.body,
+    source: {
+      kk: "EcoQazaqstan ережесі",
+      ru: "Правила EcoQazaqstan",
+      en: "EcoQazaqstan rules",
+    },
+    lastUpdated: "2026-12-18",
+  }));
+  const catalog = [...OFFICIAL_INFO, ...ruleInfo];
+  const matches = catalog.filter(
     (info) =>
       info.category.toLowerCase().includes(q) ||
       Object.values(info.title).some((t) => t.toLowerCase().includes(q)) ||
       Object.values(info.body).some((b) => b.toLowerCase().includes(q))
   );
-  const items = (matches.length > 0 ? matches : OFFICIAL_INFO).slice(0, 6);
+  const items = (matches.length > 0 ? matches : catalog).slice(0, 6);
   return items.map((info) => ({
     id: info.id,
     category: info.category,

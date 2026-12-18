@@ -8,94 +8,81 @@ export type MapPin = {
 
 export const MAP_PINS: MapPin[] = [
   {
-    id: "yasawi",
-    name: {
-      kk: "Хожа Ахмет Яссауи кесенесі",
-      ru: "Мавзолей Ходжи Ахмеда Ясави",
-      en: "Khoja Ahmed Yasawi Mausoleum",
-    },
-    lat: 43.2974,
-    lng: 68.2719,
-    type: "sacred",
+    id: "kolsai",
+    name: { kk: "Көлсай көлдері", ru: "Озёра Кольсай", en: "Kolsai Lakes" },
+    lat: 42.988,
+    lng: 78.32,
+    type: "nature",
   },
   {
-    id: "hazret",
-    name: {
-      kk: "Әзірет Сұлтан мешіті",
-      ru: "Мечеть Әзірет Сұлтан",
-      en: "Hazret Sultan Mosque",
-    },
-    lat: 43.3012,
-    lng: 68.2685,
-    type: "sacred",
+    id: "charyn",
+    name: { kk: "Шарын шатқалы", ru: "Чарынский каньон", en: "Charyn Canyon" },
+    lat: 43.351,
+    lng: 79.081,
+    type: "nature",
   },
   {
-    id: "arystan",
-    name: {
-      kk: "Арыстан Баб кесенесі",
-      ru: "Мавзолей Арыстан Баба",
-      en: "Arystan Bab Mausoleum",
-    },
-    lat: 43.245,
-    lng: 68.52,
-    type: "sacred",
+    id: "burabay",
+    name: { kk: "Бурабай", ru: "Бурабай", en: "Burabay" },
+    lat: 53.083,
+    lng: 70.3,
+    type: "nature",
   },
   {
-    id: "museum",
-    name: {
-      kk: "Яссауи мұражайы",
-      ru: "Музей Ясави",
-      en: "Yasawi Museum",
-    },
-    lat: 43.2968,
-    lng: 68.2735,
-    type: "museum",
+    id: "katon",
+    name: { kk: "Катонқарағай", ru: "Катон-Карагай", en: "Katon-Karagay" },
+    lat: 49.172,
+    lng: 85.615,
+    type: "nature",
   },
   {
-    id: "bazaar",
-    name: {
-      kk: "Түркістан базары",
-      ru: "Базар Туркестана",
-      en: "Turkestan Bazaar",
-    },
-    lat: 43.295,
-    lng: 68.275,
-    type: "market",
+    id: "bozjyra",
+    name: { kk: "Бозжыра", ru: "Бозжыра", en: "Bozjyra" },
+    lat: 43.416,
+    lng: 54.068,
+    type: "nature",
+  },
+  {
+    id: "aksu",
+    name: { kk: "Ақсу-Жабағылы", ru: "Аксу-Жабаглы", en: "Aksu-Zhabagly" },
+    lat: 42.437,
+    lng: 70.478,
+    type: "nature",
   },
 ];
 
 export const ROUTES = [
   {
-    id: "day1",
+    id: "kolsai",
     duration: { kk: "1 күн", ru: "1 день", en: "1 day" },
     title: {
-      kk: "Қасиетті орталық",
-      ru: "Священный центр",
-      en: "Sacred Center",
+      kk: "Көлсай және Қайыңды",
+      ru: "Кольсай и Каинды",
+      en: "Kolsai and Kaindy",
     },
-    stops: ["yasawi", "museum", "hazret"],
-    type: "sacred" as const,
+    stops: ["kolsai"],
+    type: "nature" as const,
   },
   {
-    id: "day2",
-    duration: { kk: "2 күн", ru: "2 дня", en: "2 days" },
-    title: {
-      kk: "Мәдениет + зиярат",
-      ru: "Культура + паломничество",
-      en: "Culture & Pilgrimage",
-    },
-    stops: ["yasawi", "arystan", "bazaar"],
-    type: "sacred" as const,
-  },
-  {
-    id: "nature",
+    id: "burabay",
     duration: { kk: "1 күн", ru: "1 день", en: "1 day" },
     title: {
-      kk: "Табиғи маршрут",
-      ru: "Природный маршрут",
-      en: "Nature Route",
+      kk: "Бурабай отбасымен",
+      ru: "Бурабай с семьёй",
+      en: "Burabay with family",
     },
-    stops: ["arystan"],
+    stops: ["burabay"],
+    type: "nature" as const,
+  },
+  {
+    id: "mangystau",
+    duration: { kk: "1 күн", ru: "1 день", en: "1 day" },
+    title: {
+      kk: "Маңғыстау ландшафты",
+      ru: "Ландшафты Мангистау",
+      en: "Mangystau landscapes",
+    },
+    stops: ["bozjyra"],
     type: "nature" as const,
   },
 ];
@@ -161,9 +148,10 @@ export const QR_OBJECTS = [
 ];
 
 export const AUDIO_TRACKS = [
-  { id: "yasawi", duration: "4:32" },
-  { id: "hazret", duration: "3:15" },
-  { id: "arystan", duration: "5:10" },
+  { id: "kolsai", duration: "3:00" },
+  { id: "burabay", duration: "2:50" },
+  { id: "bozjyra", duration: "2:20" },
+  { id: "aksu", duration: "3:10" },
 ];
 
 export const EVENTS = [

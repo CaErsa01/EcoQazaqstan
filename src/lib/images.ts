@@ -1,19 +1,17 @@
+import { PLACES } from "@/domain/data/places";
+
 /** Local Turkestan photos — one unique image per homepage card */
 const H = (file: string) => `/images/home/${file}`;
 
-export const HERO_IMAGE = H("02-yasawi-alt.jpg");
+export const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=80";
 
 /** Service cards on the homepage (7 with photos) */
 export const FEATURE_IMAGES: Record<string, string> = {
-  map: H("08-silkroad.jpg"),
-  routes: H("06-otyrar-ground.jpg"),
-  booking: H("13-booking.jpg"),
-  audio: H("12-otyrar-view.jpg"),
-  qr: H("03-rabiya.jpg"),
-  ai: H("14-ai.jpg"),
-  reviews: H("11-karavan-crop.jpg"),
-  mobile: H("08-silkroad.jpg"),
-  help: H("03-rabiya.jpg"),
+  map: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80",
+  routes: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+  booking: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+  ai: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
 };
 
 /** Destination row on the homepage (5 cards) */
@@ -33,7 +31,9 @@ export const PLACE_IMAGES: Record<string, string> = {
 };
 
 export function placeImageUrl(placeId: string): string {
-  return PLACE_IMAGES[placeId] ?? H("01-yasawi.jpg");
+  const place = PLACES.find((item) => item.id === placeId);
+  if (place?.images[0]) return place.images[0];
+  return PLACE_IMAGES[placeId] ?? H("08-silkroad.jpg");
 }
 
 export function featureImage(id: string): string {

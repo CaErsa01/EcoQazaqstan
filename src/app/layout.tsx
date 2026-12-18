@@ -4,11 +4,11 @@ import { AppShell } from "@/components/layout/app-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Turkistan Travel App — Smart Tourism Platform",
+  title: "EcoQazaqstan — Қазақстандағы экотуризм",
   description:
-    "Discover Digital Turkistan — interactive map, routes, booking, QR guide, audio, AI assistant",
+    "Қазақстан бойынша экотуризм: бес өңір, маршрут, карта, гид және экологиялық ережелер",
   manifest: "/manifest.json",
-  appleWebApp: { capable: true, title: "Turkistan Travel" },
+  appleWebApp: { capable: true, title: "EcoQazaqstan" },
 };
 
 export const viewport: Viewport = {

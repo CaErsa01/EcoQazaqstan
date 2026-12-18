@@ -5,12 +5,10 @@ import { usePathname } from "next/navigation";
 import {
   Map,
   Route,
-  Calendar,
-  User,
+  BedDouble,
   Home,
-  Headphones,
-  MessageCircle,
-  HelpCircle,
+  Sparkles,
+  ScrollText,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/use-translation";
@@ -20,16 +18,10 @@ import type { Locale } from "@/domain/types";
 const MAIN_NAV = [
   { href: "/map", icon: Map, key: "nav.map" },
   { href: "/routes", icon: Route, key: "nav.routes" },
-  { href: "/booking", icon: Calendar, key: "nav.booking" },
-  { href: "/profile", icon: User, key: "nav.profile" },
+  { href: "/booking", icon: BedDouble, key: "nav.booking" },
+  { href: "/assistant", icon: Sparkles, key: "nav.ai" },
+  { href: "/rules", icon: ScrollText, key: "nav.rules" },
 ] as const;
-
-const MORE_LINKS = [
-  { href: "/audio", icon: Headphones, label: "Audio" },
-  { href: "/assistant", icon: MessageCircle, label: "AI" },
-  { href: "/reviews", icon: MessageCircle, label: "Reviews" },
-  { href: "/help", icon: HelpCircle, label: "Help" },
-];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -49,7 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold text-charcoal">
             <Home className="h-5 w-5 text-heritage" />
-            Turkistan<span className="text-heritage">Travel</span>
+            Eco<span className="text-heritage">Qazaqstan</span>
           </Link>
           <div className="flex items-center gap-1">
             {(["kk", "ru", "en"] as Locale[]).map((l) => (
@@ -81,20 +73,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
               >
                 {t(key)}
-              </Link>
-            ))}
-            {MORE_LINKS.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={cn(
-                  "rounded-lg px-3 py-1.5 text-sm font-medium",
-                  pathname.startsWith(href)
-                    ? "bg-heritage text-white"
-                    : "text-charcoal/70 hover:bg-charcoal/5"
-                )}
-              >
-                {label}
               </Link>
             ))}
           </div>
